@@ -1,0 +1,7 @@
+// Les deux valeurs publiques de Supabase. L'intégration Vercel les fournit
+// sous le nom ANON_KEY ; un réglage manuel peut utiliser PUBLISHABLE_KEY.
+export const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+export const SUPABASE_KEY =
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
+
+export const isConfigured = SUPABASE_URL !== "" && SUPABASE_KEY !== "";
