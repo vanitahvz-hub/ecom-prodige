@@ -11,6 +11,9 @@ Fichier à lire avant de toucher au code, et à mettre à jour à la fin de chaq
 5. **Aucune clé dans le code.** Elles vivent dans les réglages de Vercel.
 6. **Textes en français**, tutoiement, phrases courtes.
 8. **Ordinateur uniquement.** Pas de version mobile à prévoir.
+10. **Pas deux pages identiques.** Chaque page du parcours a sa mise en page et sa silhouette (`ghost`, `layout` dans `lib/steps.ts`).
+11. **Peu d’icônes.** Elles servent dans le menu et sur les boutons d’action, pas en décoration dans le contenu.
+12. **Retour immédiat au clic.** Liens et boutons passent par `components/Pending.tsx`.
 9. **Couleurs par variables CSS** (`app/globals.css`), jamais en dur : les deux thèmes doivent rester lisibles.
 7. **Un bloc = une branche**, fusionnée dans `main` quand elle marche.
 

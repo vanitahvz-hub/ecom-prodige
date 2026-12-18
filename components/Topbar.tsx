@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { selectShop, setTheme, signOut } from "@/app/actions";
 import { Icon, type IconName } from "@/components/Icon";
+import { Spinner } from "@/components/Pending";
 import { STEP_PAGES } from "@/lib/steps";
 
 type Command = { id: string; label: string; hint: string; icon: IconName; dot?: string; run: () => void };
@@ -14,7 +15,7 @@ export function Topbar(props: { shops: { id: string; name: string; hex: string }
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
-  const [, startTransition] = useTransition();
+  const [busy, startTransition] = useTransition();
   const input = useRef<HTMLInputElement>(null);
   const current = props.shops.find((s) => s.id === props.currentId);
 
@@ -73,7 +74,7 @@ export function Topbar(props: { shops: { id: string; name: string; hex: string }
           <span className="topshop"><span className="dot" style={{ background: current.hex }} />{current.name}</span>
         )}
         <button type="button" className="iconbtn" aria-label={props.theme === "dark" ? "Passer en thème clair" : "Passer en thème sombre"} onClick={() => startTransition(() => setTheme(props.theme === "dark" ? "light" : "dark"))}>
-          <Icon name={props.theme === "dark" ? "sun" : "moon"} size={17} />
+          {busy ? <Spinner size={15} /> : <Icon name={props.theme === "dark" ? "sun" : "moon"} size={17} />}
         </button>
       </div>
 

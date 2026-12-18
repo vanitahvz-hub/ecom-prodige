@@ -1,3 +1,4 @@
+import { NavProgress } from "@/components/Pending";
 import { Sidebar } from "@/components/Sidebar";
 import { Toaster } from "@/components/Toaster";
 import { Topbar } from "@/components/Topbar";
@@ -15,6 +16,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   const shops = s.shops.map(({ id, name, color }) => ({ id, name, hex: shopHex(color) }));
   return (
     <div className="shell">
+      <NavProgress />
       <Sidebar shops={shops} currentId={s.shop?.id ?? null} name={s.name} avatarSeed={s.avatarSeed} toValidate={toValidate} />
       <main className="content">
         <Topbar shops={shops} currentId={s.shop?.id ?? null} theme={theme} />

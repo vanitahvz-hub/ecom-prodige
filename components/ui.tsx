@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { Icon, type IconName } from "@/components/Icon";
+import { ButtonLink } from "@/components/Pending";
 import { TOOLS, type Tool } from "@/lib/steps";
 
 export function PageHead({ title, sub, right }: { title: string; sub: string; right?: React.ReactNode }) {
@@ -24,14 +23,11 @@ export function ToolChip({ tool }: { tool: Tool }) {
   );
 }
 
-export function SectionTitle({ icon, title, sub }: { icon: IconName; title: string; sub?: string }) {
+export function SectionTitle({ title, sub }: { title: string; sub?: string }) {
   return (
-    <div className="row">
-      <span className="ibox"><Icon name={icon} size={19} /></span>
-      <div>
-        <h2 className="h2">{title}</h2>
-        {sub && <p className="sub">{sub}</p>}
-      </div>
+    <div>
+      <h2 className="h2">{title}</h2>
+      {sub && <p className="sub">{sub}</p>}
     </div>
   );
 }
@@ -39,15 +35,14 @@ export function SectionTitle({ icon, title, sub }: { icon: IconName; title: stri
 // Affiché sur toute page qui a besoin d'une boutique quand le compte n'en a aucune.
 export function NoShop() {
   return (
-    <section className="hero stack" style={{ alignItems: "flex-start" }}>
-      <span className="ibox"><Icon name="store" size={19} /></span>
+    <section className="card stack" style={{ alignItems: "flex-start", padding: 32 }}>
       <div>
         <h2 style={{ fontSize: 28, lineHeight: 1.15, fontWeight: 700, letterSpacing: "-0.02em" }}>Il faut d’abord une boutique</h2>
         <p className="sub" style={{ marginTop: 6, maxWidth: 560, fontSize: 15 }}>
           Tout le panel travaille boutique par boutique. Crée la tienne, puis reviens sur cette page.
         </p>
       </div>
-      <Link href="/boutiques/nouvelle" className="btn"><Icon name="plus" size={17} />Créer une boutique</Link>
+      <ButtonLink href="/boutiques/nouvelle" className="btn">Créer une boutique</ButtonLink>
     </section>
   );
 }

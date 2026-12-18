@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { shuffleAvatar, signOut } from "@/app/actions";
 import { Avatar } from "@/components/Avatar";
 import { ProfileForm } from "@/components/forms";
 import { Icon } from "@/components/Icon";
+import { ButtonLink, SubmitButton } from "@/components/Pending";
 import { PageHead, SectionTitle } from "@/components/ui";
 import { shopHex } from "@/lib/colors";
 import { getSession } from "@/lib/session";
@@ -20,11 +20,7 @@ export default async function Page() {
           <span style={{ position: "relative", flex: "none" }}>
             <Avatar seed={s.avatarSeed} size={104} gap="var(--card)" />
             <form action={shuffleAvatar} style={{ position: "absolute", right: -10, bottom: -10 }}>
-              <button type="submit" aria-label="Changer d’avatar au hasard" style={{ width: 44, height: 44, padding: 0, border: 0, background: "none", cursor: "pointer", display: "grid", placeItems: "center" }}>
-                <span style={{ width: 36, height: 36, borderRadius: "50%", background: "#2f5bea", color: "#fff", border: "3px solid var(--card)", display: "grid", placeItems: "center" }}>
-                  <Icon name="shuffle" size={16} />
-                </span>
-              </button>
+              <SubmitButton className="shuffle" label="Changer d’avatar au hasard"><Icon name="shuffle" size={16} /></SubmitButton>
             </form>
           </span>
           <div style={{ minWidth: 0 }}>
@@ -34,18 +30,18 @@ export default async function Page() {
           </div>
         </div>
         <form action={signOut}>
-          <button type="submit" className="btn btn-ghost"><Icon name="out" size={16} />Se déconnecter</button>
+          <SubmitButton className="btn btn-ghost">Se déconnecter</SubmitButton>
         </form>
       </section>
 
       <div className="wrap" style={{ alignItems: "flex-start" }}>
         <section className="card stack" style={{ flex: "1 1 400px", minWidth: 0 }}>
-          <SectionTitle icon="user" title="Mes informations" sub="Ton nom dans le panel" />
+          <SectionTitle title="Mes informations" sub="Ton nom dans le panel" />
           <ProfileForm name={s.name} email={s.email} />
         </section>
 
         <section className="card stack" style={{ flex: "1 1 360px", minWidth: 0 }}>
-          <SectionTitle icon="store" title="Mes boutiques" sub={s.shops.length === 0 ? "Aucune boutique pour l’instant" : `${s.shops.length} ${s.shops.length > 1 ? "boutiques" : "boutique"} sur ce compte`} />
+          <SectionTitle title="Mes boutiques" sub={s.shops.length === 0 ? "Aucune boutique pour l’instant" : `${s.shops.length} ${s.shops.length > 1 ? "boutiques" : "boutique"} sur ce compte`} />
           {s.shops.length > 0 && (
             <ul className="list">
               {s.shops.map((shop) => (
@@ -60,7 +56,7 @@ export default async function Page() {
               ))}
             </ul>
           )}
-          <div><Link href="/boutiques/nouvelle" className="btn btn-ghost"><Icon name="plus" size={16} />Créer une boutique</Link></div>
+          <div><ButtonLink href="/boutiques/nouvelle" className="btn btn-ghost">Créer une boutique</ButtonLink></div>
         </section>
       </div>
     </div>

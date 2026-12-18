@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { createShop, saveProfile, signIn, type FormState } from "@/app/actions";
+import { Spinner } from "@/components/Pending";
 
 const start: FormState = {};
 
@@ -24,7 +25,7 @@ export function LoginForm() {
         <input name="password" type="password" autoComplete="current-password" placeholder="Ton mot de passe" required />
       </label>
       <Feedback state={state} />
-      <button type="submit" className="btn" disabled={pending}>{pending ? "Connexion…" : "Se connecter"}</button>
+      <button type="submit" className="btn" disabled={pending}>{pending && <Spinner />}{pending ? "Connexion…" : "Se connecter"}</button>
     </form>
   );
 }
@@ -39,7 +40,7 @@ export function ShopForm() {
         <small>Tu pourras le changer plus tard. La boutique Shopify se relie à l’étape 6.</small>
       </label>
       <Feedback state={state} />
-      <div><button type="submit" className="btn" disabled={pending}>{pending ? "Création…" : "Créer la boutique"}</button></div>
+      <div><button type="submit" className="btn" disabled={pending}>{pending && <Spinner />}{pending ? "Création…" : "Créer la boutique"}</button></div>
     </form>
   );
 }
@@ -58,7 +59,7 @@ export function ProfileForm({ name, email }: { name: string; email: string }) {
         <small>L’e-mail se change depuis Supabase, pas depuis le panel.</small>
       </label>
       <Feedback state={state} />
-      <div><button type="submit" className="btn" disabled={pending}>{pending ? "Enregistrement…" : "Enregistrer"}</button></div>
+      <div><button type="submit" className="btn" disabled={pending}>{pending && <Spinner />}{pending ? "Enregistrement…" : "Enregistrer"}</button></div>
     </form>
   );
 }

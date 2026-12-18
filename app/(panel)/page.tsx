@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { Icon } from "@/components/Icon";
+import { ButtonLink } from "@/components/Pending";
 import { Journey } from "@/components/Journey";
 import { Onboarding } from "@/components/Onboarding";
 import { PageHead, SectionTitle } from "@/components/ui";
@@ -39,18 +38,18 @@ export default async function Dashboard() {
             <p style={{ marginTop: 8, fontSize: 15, color: "var(--text2)", maxWidth: 520 }}>Prochaine étape : {next.title.toLowerCase()}. {next.summary}</p>
           </div>
         </div>
-        <Link href={`/${next.slug}`} className="btn">Ouvrir {next.title}<Icon name="right" size={16} /></Link>
+        <ButtonLink href={`/${next.slug}`} className="btn">Ouvrir {next.title}</ButtonLink>
       </section>
 
       <section className="card stack">
-        <SectionTitle icon="chart" title="Le parcours" sub="Dix étapes, de l’idée aux résultats. Clique sur une étape pour l’ouvrir." />
+        <SectionTitle title="Le parcours" sub="Dix étapes, de l’idée aux résultats. Clique sur une étape pour l’ouvrir." />
         <Journey step={shop.step} />
       </section>
 
       {fresh && <Onboarding hasShop />}
 
       <section className="card stack">
-        <SectionTitle icon="sliders" title="Activité du robot" sub="Ce qu’il a fait sur cette boutique" />
+        <SectionTitle title="Activité du robot" sub="Ce qu’il a fait sur cette boutique" />
         {runs && runs.length > 0 ? (
           <ul className="list">
             {runs.map((r) => (

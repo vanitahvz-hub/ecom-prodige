@@ -8,7 +8,7 @@ export default function Page() {
     <div className="page">
       <PageHead title="Créer une boutique" sub="Chaque boutique a son propre parcours, de la recherche produit aux résultats" />
       <section className="card stack">
-        <SectionTitle icon="store" title="Nouvelle boutique" sub="Elle démarre vide, à l’étape 1" />
+        <SectionTitle title="Nouvelle boutique" sub="Elle démarre vide, à l’étape 1" />
         <ShopForm />
       </section>
     </div>

@@ -7,6 +7,7 @@ import { selectShop } from "@/app/actions";
 import { Avatar } from "@/components/Avatar";
 import { Icon, type IconName } from "@/components/Icon";
 import { Mark } from "@/components/Mark";
+import { LinkSpinner, SubmitButton } from "@/components/Pending";
 import { STEP_PAGES } from "@/lib/steps";
 
 type Item = { href: string; label: string; icon: IconName; step?: string; badge?: number };
@@ -75,13 +76,13 @@ export function Sidebar(props: {
         {open && (
           <div className="menu" role="menu">
             {props.shops.map((s) => (
-              <form key={s.id} action={selectShop} onSubmit={() => setOpen(false)}>
+              <form key={s.id} action={async (f) => { await selectShop(f); setOpen(false); }} data-current={s.id === props.currentId}>
                 <input type="hidden" name="id" value={s.id} />
-                <button type="submit" role="menuitem" className="menu-shop" aria-current={s.id === props.currentId}>
+                <SubmitButton className="menu-shop">
                   <span className="shop-tile" style={{ background: s.hex }}>{s.name.slice(0, 1).toUpperCase()}</span>
                   <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.name}</span>
                   {s.id === props.currentId && <Icon name="tick" size={16} style={{ color: "#8fa6ff" }} />}
-                </button>
+                </SubmitButton>
               </form>
             ))}
             <Link href="/boutiques/nouvelle" role="menuitem" className="menu-new" onClick={() => setOpen(false)}>
@@ -99,7 +100,7 @@ export function Sidebar(props: {
               <Link key={it.href} href={it.href} className="nav-link" aria-current={path === it.href ? "page" : undefined}>
                 <Icon name={it.icon} />
                 <span>{it.label}</span>
-                {it.step && <span className="nav-step">{it.step}</span>}
+                <span className="nav-end"><LinkSpinner />{it.step && <span className="nav-step">{it.step}</span>}</span>
                 {it.badge ? <span className="nav-badge">{it.badge}</span> : null}
               </Link>
             ))}
@@ -115,7 +116,7 @@ export function Sidebar(props: {
             En ligne, {props.shops.length} {props.shops.length > 1 ? "boutiques" : "boutique"}
           </span>
         </span>
-        <Icon name="right" size={15} style={{ color: "#c3c8d4" }} />
+        <LinkSpinner />
       </Link>
     </aside>
   );
