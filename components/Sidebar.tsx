@@ -6,12 +6,13 @@ import { useEffect, useRef, useState } from "react";
 import { selectShop } from "@/app/actions";
 import { Avatar } from "@/components/Avatar";
 import { Icon, type IconName } from "@/components/Icon";
+import { Mark } from "@/components/Mark";
 import { STEP_PAGES } from "@/lib/steps";
 
 type Item = { href: string; label: string; icon: IconName; step?: string; badge?: number };
 
 export function Sidebar(props: {
-  shops: { id: string; name: string }[];
+  shops: { id: string; name: string; hex: string }[];
   currentId: string | null;
   name: string;
   avatarSeed: string;
@@ -59,14 +60,14 @@ export function Sidebar(props: {
   return (
     <aside className="side">
       <div className="glow" aria-hidden="true"><span /><span /><span /></div>
-      <Link href="/" className="brand">Ecom Prodige</Link>
+      <Link href="/" className="brand"><Mark />Ecom Prodige</Link>
 
       <div className="switch" ref={box}>
         <button type="button" className="switch-btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logos/shopify.png" alt="" />
           <span style={{ flex: 1, minWidth: 0 }}>
-            <span className="switch-name">{current ? current.name : "Aucune boutique"}</span>
+            <span className="switch-name">{current && <span className="dot" style={{ background: current.hex }} />}{current ? current.name : "Aucune boutique"}</span>
             <span className="switch-sub">{current ? `Boutique ${index} sur ${props.shops.length}` : "Crée ta première boutique"}</span>
           </span>
           <Icon name="updown" size={15} style={{ color: "#c3c8d4" }} />
@@ -77,8 +78,7 @@ export function Sidebar(props: {
               <form key={s.id} action={selectShop} onSubmit={() => setOpen(false)}>
                 <input type="hidden" name="id" value={s.id} />
                 <button type="submit" role="menuitem" className="menu-shop" aria-current={s.id === props.currentId}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/logos/shopify.png" alt="" />
+                  <span className="shop-tile" style={{ background: s.hex }}>{s.name.slice(0, 1).toUpperCase()}</span>
                   <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.name}</span>
                   {s.id === props.currentId && <Icon name="tick" size={16} style={{ color: "#8fa6ff" }} />}
                 </button>

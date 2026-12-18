@@ -4,6 +4,7 @@ import { Avatar } from "@/components/Avatar";
 import { ProfileForm } from "@/components/forms";
 import { Icon } from "@/components/Icon";
 import { PageHead, SectionTitle } from "@/components/ui";
+import { shopHex } from "@/lib/colors";
 import { getSession } from "@/lib/session";
 
 export const metadata = { title: "Mon profil · Ecom Prodige" };
@@ -17,10 +18,10 @@ export default async function Page() {
       <section className="hero" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "20px 32px" }}>
         <div className="row" style={{ gap: 26, minWidth: 0 }}>
           <span style={{ position: "relative", flex: "none" }}>
-            <Avatar seed={s.avatarSeed} size={104} gap="#ffffff" />
+            <Avatar seed={s.avatarSeed} size={104} gap="var(--card)" />
             <form action={shuffleAvatar} style={{ position: "absolute", right: -10, bottom: -10 }}>
               <button type="submit" aria-label="Changer d’avatar au hasard" style={{ width: 44, height: 44, padding: 0, border: 0, background: "none", cursor: "pointer", display: "grid", placeItems: "center" }}>
-                <span style={{ width: 36, height: 36, borderRadius: "50%", background: "#2f5bea", color: "#fff", border: "3px solid #fff", display: "grid", placeItems: "center" }}>
+                <span style={{ width: 36, height: 36, borderRadius: "50%", background: "#2f5bea", color: "#fff", border: "3px solid var(--card)", display: "grid", placeItems: "center" }}>
                   <Icon name="shuffle" size={16} />
                 </span>
               </button>
@@ -28,7 +29,7 @@ export default async function Page() {
           </span>
           <div style={{ minWidth: 0 }}>
             <h2 style={{ fontSize: 30, lineHeight: 1.15, fontWeight: 700, letterSpacing: "-0.02em" }}>{s.name}</h2>
-            <p style={{ marginTop: 6, fontSize: 15, color: "#3b4150" }}>{s.email}</p>
+            <p style={{ marginTop: 6, fontSize: 15, color: "var(--text2)" }}>{s.email}</p>
             <p className="sub" style={{ marginTop: 4 }}>Le bouton bleu tire un nouvel avatar au hasard.</p>
           </div>
         </div>
@@ -49,8 +50,7 @@ export default async function Page() {
             <ul className="list">
               {s.shops.map((shop) => (
                 <li key={shop.id}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/logos/shopify.png" alt="" width={32} height={32} style={{ objectFit: "contain" }} />
+                  <span className="shop-tile" style={{ background: shopHex(shop.color) }}>{shop.name.slice(0, 1).toUpperCase()}</span>
                   <span style={{ flex: 1, minWidth: 0 }}>
                     <span style={{ display: "block", fontSize: 15, fontWeight: 650 }}>{shop.name}</span>
                     <span className="sub" style={{ fontSize: 13 }}>Étape {shop.step} sur 10</span>

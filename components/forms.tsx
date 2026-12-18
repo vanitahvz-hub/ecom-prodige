@@ -54,7 +54,7 @@ export function ProfileForm({ name, email }: { name: string; email: string }) {
       </label>
       <label className="field">
         <span>E-mail de connexion</span>
-        <input value={email} readOnly style={{ background: "#f6f7fa", color: "#5f6675" }} />
+        <input value={email} readOnly style={{ background: "var(--soft)", color: "var(--mut)" }} />
         <small>L’e-mail se change depuis Supabase, pas depuis le panel.</small>
       </label>
       <Feedback state={state} />

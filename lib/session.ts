@@ -2,7 +2,7 @@ import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
-export type Shop = { id: string; name: string; shopify_domain: string | null; step: number; created_at: string };
+export type Shop = { id: string; name: string; color: string; shopify_domain: string | null; step: number; created_at: string };
 export type Profile = { display_name: string; avatar_seed: string; current_shop_id: string | null };
 
 // Tout ce dont une page du panel a besoin : le compte, son profil,
@@ -14,7 +14,7 @@ export const getSession = cache(async () => {
 
   const [{ data: profile }, { data: shops }] = await Promise.all([
     supabase.from("profiles").select("display_name, avatar_seed, current_shop_id").eq("id", auth.user.id).maybeSingle<Profile>(),
-    supabase.from("shops").select("id, name, shopify_domain, step, created_at").order("created_at").returns<Shop[]>(),
+    supabase.from("shops").select("id, name, color, shopify_domain, step, created_at").order("created_at").returns<Shop[]>(),
   ]);
 
   const list = shops ?? [];

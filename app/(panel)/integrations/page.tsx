@@ -32,7 +32,7 @@ export default function Page() {
                 </div>
                 <span className="chip">Pas encore relié</span>
               </div>
-              <p style={{ fontSize: 14.5, color: "#3b4150" }}>{ABOUT[t]}</p>
+              <p style={{ fontSize: 14.5, color: "var(--text2)" }}>{ABOUT[t]}</p>
               <div className="row" style={{ flexWrap: "wrap", gap: 6, marginTop: "auto" }}>
                 {t === "solveo" ? (
                   <Link className="chip chip-blue" href="/service-client" style={{ textDecoration: "none" }}>Service client</Link>

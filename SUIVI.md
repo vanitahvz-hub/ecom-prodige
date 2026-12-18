@@ -10,6 +10,8 @@ Fichier à lire avant de toucher au code, et à mettre à jour à la fin de chaq
 4. **Le robot ne fait rien sans un clic**, tant que la page Automatisations n'est pas codée.
 5. **Aucune clé dans le code.** Elles vivent dans les réglages de Vercel.
 6. **Textes en français**, tutoiement, phrases courtes.
+8. **Ordinateur uniquement.** Pas de version mobile à prévoir.
+9. **Couleurs par variables CSS** (`app/globals.css`), jamais en dur : les deux thèmes doivent rester lisibles.
 7. **Un bloc = une branche**, fusionnée dans `main` quand elle marche.
 
 ## Structure
@@ -28,7 +30,7 @@ Fichier à lire avant de toucher au code, et à mettre à jour à la fin de chaq
 ## Base de données
 
 - `profiles` : nom affiché, mot-clé de l'avatar, boutique sélectionnée
-- `shops` : les boutiques d'un compte, avec leur étape (1 à 10)
+- `shops` : les boutiques d'un compte, avec leur étape (1 à 10) et leur couleur
 - `runs` : la mémoire du robot, une ligne par exécution d'une étape
 
 Chaque compte ne voit que ses propres lignes (règles RLS).
@@ -36,6 +38,7 @@ Chaque compte ne voit que ses propres lignes (règles RLS).
 ## Fait
 
 - [x] Socle : connexion, menu, boutiques (créer, changer), profil avec avatar, pages vides du parcours
+- [x] Design du socle : accueil en trois gestes, frise des dix étapes, aperçus des pages à venir, couleur par boutique, thème clair ou sombre, recherche rapide (Ctrl + K), confirmations en bas d’écran, logo
 
 ## À faire, dans l'ordre
 

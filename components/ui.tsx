@@ -42,9 +42,9 @@ export function NoShop() {
     <section className="hero stack" style={{ alignItems: "flex-start" }}>
       <span className="ibox"><Icon name="store" size={19} /></span>
       <div>
-        <h2 style={{ fontSize: 28, lineHeight: 1.15, fontWeight: 700, letterSpacing: "-0.02em" }}>Crée ta première boutique</h2>
+        <h2 style={{ fontSize: 28, lineHeight: 1.15, fontWeight: 700, letterSpacing: "-0.02em" }}>Il faut d’abord une boutique</h2>
         <p className="sub" style={{ marginTop: 6, maxWidth: 560, fontSize: 15 }}>
-          Tout le panel travaille boutique par boutique. Donne-lui un nom pour commencer, le reste se fait étape par étape.
+          Tout le panel travaille boutique par boutique. Crée la tienne, puis reviens sur cette page.
         </p>
       </div>
       <Link href="/boutiques/nouvelle" className="btn"><Icon name="plus" size={17} />Créer une boutique</Link>

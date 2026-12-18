@@ -25,6 +25,9 @@ const PATHS = {
   shuffle: <><path d="M16 4h4v4M4 20L20 4M16 20h4v-4M15 15l5 5M4 4l5 5" /></>,
   out: <><path d="M10 4H5v16h5M15 8l4 4-4 4M9 12h10" /></>,
   external: <><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></>,
+  sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></>,
+  moon: <><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></>,
+  bolt: <><path d="M13 2L4 14h7l-1 8 9-12h-7z" /></>,
 } as const;
 
 export type IconName = keyof typeof PATHS;
